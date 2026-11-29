@@ -19,20 +19,20 @@ jobs:
       (github.event_name == 'pull_request_target' && github.event.pull_request.user.login != 'weblate')
       || (github.event_name == 'issue_comment' && github.event.issue.pull_request
           && (github.event.comment.body == 'recheck'
-              || github.event.comment.body == 'I have read the Flirtual CLA and I agree to it.'))
+              || github.event.comment.body == 'I have read the Awoo CLA and I agree to it.'))
     steps:
       - uses: step-security/contributor-assistant-github-action@b9bd60bf1b766fa48dae03427059187137236239 # v2.6.1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          path-to-document: https://github.com/flirtual/flirtual/blob/main/.github/CLA.md
+          path-to-document: https://github.com/awooapp/awooapp/blob/main/.github/CLA.md
           path-to-signatures: signatures/v1/cla.json
           branch: cla-signatures
           allowlist: kfarwell,ariesclark,weblate
-          custom-pr-sign-comment: I have read the Flirtual CLA and I agree to it.
+          custom-pr-sign-comment: I have read the Awoo CLA and I agree to it.
           custom-notsigned-prcomment: >-
-            Thanks for contributing to Flirtual! Before we can merge this, please read our
-            [Contributor License Agreement](https://github.com/flirtual/flirtual/blob/main/.github/CLA.md)
+            Thanks for contributing to Awoo! Before we can merge this, please read our
+            [Contributor License Agreement](https://github.com/awooapp/awooapp/blob/main/.github/CLA.md)
             and sign it by replying to this pull request with the comment below.
-          custom-allsigned-prcomment: All contributors have signed the Flirtual CLA. Thank you!
+          custom-allsigned-prcomment: All contributors have signed the Awoo CLA. Thank you!
           lock-pullrequest-aftermerge: false
