@@ -14,3 +14,5 @@ every copy you convey, as sections 6 and 13 require.
 
 If you modify this program, you may extend this permission to your version, but you are not obliged
 to do so. If you do not wish to do so, delete this permission notice from your version.
+
+Saffron Labs Inc. extends this permission to its modifications in Awoo.

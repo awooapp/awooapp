@@ -29,7 +29,11 @@ See the [contribution guide](/.github/CONTRIBUTING.md) for more information.
 
 ## License
 
+Awoo is a modified version of [Flirtual](https://github.com/flirtual/flirtual).
+
 Copyright (C) 2018-2026 ROVR Labs Inc. (Flirtual)
+
+Copyright (C) 2026 Saffron Labs Inc., for its modifications
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU Affero General Public License as published
@@ -50,5 +54,6 @@ distribution through Apple's App Store.
 The Pulumi packages (`packages/pulumi-*`) are under the ISC License; see
 the `LICENSE` file in each.
 
-The Flirtual name and logos are trademarks of ROVR Labs Inc. None of these
+The Awoo name and logos are trademarks of Saffron Labs Inc., and the
+Flirtual name and logos are trademarks of ROVR Labs Inc. None of these
 licenses grant permission to use them.
