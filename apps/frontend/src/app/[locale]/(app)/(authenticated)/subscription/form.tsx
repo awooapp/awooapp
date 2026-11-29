@@ -5,21 +5,13 @@ import { useTranslation } from "react-i18next";
 import type { Entitlement } from "~/api/subscription";
 import { InlineLink } from "~/components/inline-link";
 import { advancedFilters } from "~/features";
-import { useDevice } from "~/hooks/use-device";
 import { useMountTime } from "~/hooks/use-mount-time";
 import { usePlans } from "~/hooks/use-plans";
 import { useSession } from "~/hooks/use-session";
-import { useUserCount } from "~/hooks/use-user";
-import { useLocale } from "~/i18n";
-import { intlLocale } from "~/i18n/languages";
 import { urls } from "~/urls";
 
-import { PlanList } from "./plan-list";
-import {
-	MatchSubscriptionPlatform,
-	VisionMessage
-} from "./platform-mismatch";
-import { EntitlementButtons, RestorePurchasesButton } from "./subscription-buttons";
+import { VisionMessage } from "./platform-mismatch";
+import { EntitlementButtons } from "./subscription-buttons";
 import { SuccessMessage } from "./success-message";
 
 const EntitlementStatus: FC<{ entitlement: Entitlement }> = ({
@@ -53,12 +45,9 @@ const EntitlementStatus: FC<{ entitlement: Entitlement }> = ({
 };
 
 export const SubscriptionForm: FC = () => {
-	const [locale] = useLocale();
 	const { t } = useTranslation();
 
 	const { user } = useSession();
-	const userCount = useUserCount();
-	const { native } = useDevice();
 	const plans = usePlans();
 	const planNames = new Map(plans.map((plan) => [plan.id, plan.name]));
 
@@ -84,13 +73,6 @@ export const SubscriptionForm: FC = () => {
 		<>
 			<SuccessMessage />
 			<VisionMessage />
-			{!native && (
-				<div className="rounded-lg bg-brand-gradient px-6 py-4">
-					<span className="font-montserrat text-lg text-white-10">
-						{t("web_payment_issue")}
-					</span>
-				</div>
-			)}
 			{shown.length > 0 && (
 				<div data-mask className="flex flex-col gap-4">
 					<h1 className="text-2xl font-semibold">
@@ -224,16 +206,15 @@ export const SubscriptionForm: FC = () => {
 								</li>
 							</ul>
 						)}
-				<MatchSubscriptionPlatform>
-					<PlanList />
-				</MatchSubscriptionPlatform>
-				{" "}
+				<div className="rounded-lg bg-brand-gradient px-6 py-4 text-center">
+					<span className="font-montserrat text-lg font-semibold text-white-10">
+						{t("premium_coming_soon")}
+					</span>
+				</div>
 			</div>
 			<div className="flex flex-col gap-4">
 				<p>
-					{t("premium_support_us", {
-						number: new Intl.NumberFormat(intlLocale(locale)).format(userCount)
-					})}
+					{t("premium_support_us")}
 					{" "}
 					{entitlements.length > 0
 						? t("premium_thanks")
@@ -243,7 +224,6 @@ export const SubscriptionForm: FC = () => {
 					{t(active.length > 0 ? "subscription_manage_hint" : "subscription_manage_hint_return")}
 				</p>
 			</div>
-			<RestorePurchasesButton />
 			<div className="text-center">
 				<InlineLink href={urls.resources.paymentTerms}>
 					{t("payment_terms_and_refund_policy")}
