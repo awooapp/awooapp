@@ -32,7 +32,7 @@ export default function PrivacyPage() {
 			title={t("privacy_policy")}
 		>
 			<PolicyDates
-				introduced={new Date("2025-12-04")}
+				introduced={new Date("2026-11-28")}
 				otherPolicy="/privacy-20230605"
 			/>
 			<MachineTranslatedLegal />
