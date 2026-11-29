@@ -181,16 +181,12 @@ defmodule Flirtual.User.Email do
         do: dgettext("notifications", "liked_you", name: target_display_name),
         else: dgettext("notifications", "homied_you", name: target_display_name))}
 
-        #{dgettext("notifications", "new_match.looking_for_date_ideas")}
-
         #{action_url}
         """,
         "body_html" => """
         #{if(match_kind == :love,
         do: "<p>#{dgettext("notifications", "liked_you", name: target_display_name)}</p>",
         else: "<p>#{dgettext("notifications", "homied_you", name: target_display_name)}</p>")}
-
-        <p>#{dgettext("notifications", "new_match.looking_for_date_ideas_html")}</p>
 
         <p>
           <a href="#{action_url}" class="btn" style="display: inline-block; padding: 12px 16px; font-size: 18px">

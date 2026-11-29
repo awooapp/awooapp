@@ -200,20 +200,6 @@ msgstr "Je wachtwoord is gewijzigd"
 msgid "message"
 msgstr "Bericht"
 
-#: lib/flirtual/user/email.ex:173
-#, elixir-autogen, elixir-format, fuzzy
-msgid "new_match.looking_for_date_ideas"
-msgstr ""
-"Op zoek naar date-ideeën? Kijk eens in het kanaal #date-worlds op onze "
-"Discord-server: https://discord.gg/flirtual"
-
-#: lib/flirtual/user/email.ex:182
-#, elixir-autogen, elixir-format, fuzzy
-msgid "new_match.looking_for_date_ideas_html"
-msgstr ""
-"<p>Op zoek naar date-ideeën? Kijk eens in het kanaal #date-worlds op onze <a "
-"href=\"https://discord.gg/flirtual\">Discord-server</a>.</p>"
-
 #: lib/flirtual/user/email.ex:195
 #, elixir-autogen, elixir-format, fuzzy
 msgid "send_them_a_message"

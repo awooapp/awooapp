@@ -208,20 +208,6 @@ msgstr "Ton mot de passe a été modifié"
 msgid "message"
 msgstr "Envoyer un message"
 
-#: lib/flirtual/user/email.ex:173
-#, elixir-autogen, elixir-format, fuzzy
-msgid "new_match.looking_for_date_ideas"
-msgstr ""
-"Besoin d’idées de rendez-vous ? Jette un œil au salon #date-worlds de notre "
-"serveur Discord : https://discord.gg/flirtual"
-
-#: lib/flirtual/user/email.ex:182
-#, elixir-autogen, elixir-format, fuzzy
-msgid "new_match.looking_for_date_ideas_html"
-msgstr ""
-"<p>Besoin d’idées de rendez-vous ? Jette un œil au salon #date-worlds de "
-"notre <a href=\"https://discord.gg/flirtual\">serveur Discord</a>.</p>"
-
 #: lib/flirtual/user/email.ex:195
 #, elixir-autogen, elixir-format, fuzzy
 msgid "send_them_a_message"

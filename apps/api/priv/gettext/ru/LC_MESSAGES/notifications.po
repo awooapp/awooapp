@@ -201,20 +201,6 @@ msgstr "Ваш пароль изменён"
 msgid "message"
 msgstr "Написать"
 
-#: lib/flirtual/user/email.ex:173
-#, elixir-autogen, elixir-format, fuzzy
-msgid "new_match.looking_for_date_ideas"
-msgstr ""
-"Ищете идеи для свиданий? Загляните в канал #date-worlds на нашем сервере "
-"Discord: https://discord.gg/flirtual"
-
-#: lib/flirtual/user/email.ex:182
-#, elixir-autogen, elixir-format, fuzzy
-msgid "new_match.looking_for_date_ideas_html"
-msgstr ""
-"<p>Ищете идеи для свиданий? Загляните в канал #date-worlds на нашем <a "
-"href=\"https://discord.gg/flirtual\">сервере Discord</a>.</p>"
-
 #: lib/flirtual/user/email.ex:195
 #, elixir-autogen, elixir-format, fuzzy
 msgid "send_them_a_message"

@@ -122,16 +122,6 @@ msgstr "Your password was changed"
 msgid "message"
 msgstr "Message"
 
-#: lib/flirtual/user/email.ex:177
-#, elixir-autogen, elixir-format
-msgid "new_match.looking_for_date_ideas"
-msgstr "Looking for date ideas? Check out the #date-worlds channel in our Discord server: https://discord.gg/flirtual"
-
-#: lib/flirtual/user/email.ex:186
-#, elixir-autogen, elixir-format
-msgid "new_match.looking_for_date_ideas_html"
-msgstr "<p>Looking for date ideas? Check out the #date-worlds channel in our <a href=\"https://discord.gg/flirtual\">Discord server</a>.</p>"
-
 #: lib/flirtual/user/email.ex:199
 #, elixir-autogen, elixir-format
 msgid "send_them_a_message"

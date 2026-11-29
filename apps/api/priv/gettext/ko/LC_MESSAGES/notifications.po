@@ -198,20 +198,6 @@ msgstr "비밀번호가 변경되었어요"
 msgid "message"
 msgstr "메시지 보내기"
 
-#: lib/flirtual/user/email.ex:173
-#, elixir-autogen, elixir-format, fuzzy
-msgid "new_match.looking_for_date_ideas"
-msgstr ""
-"데이트 아이디어가 필요하세요? Flirtual Discord 서버의 #date-worlds 채널을 "
-"확인해 보세요: https://discord.gg/flirtual"
-
-#: lib/flirtual/user/email.ex:182
-#, elixir-autogen, elixir-format, fuzzy
-msgid "new_match.looking_for_date_ideas_html"
-msgstr ""
-"<p>데이트 아이디어가 필요하세요? Flirtual <a href=\"https://discord.gg/"
-"flirtual\">Discord 서버</a>의 #date-worlds 채널을 확인해 보세요.</p>"
-
 #: lib/flirtual/user/email.ex:195
 #, elixir-autogen, elixir-format, fuzzy
 msgid "send_them_a_message"
