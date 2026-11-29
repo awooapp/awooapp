@@ -31,7 +31,6 @@ export default function TermsPage() {
 			<div className="flex flex-col gap-4">
 				<PolicyDates
 					introduced={new Date("2025-12-04")}
-					otherPolicy="/terms-20231011"
 				/>
 				<MachineTranslatedLegal />
 				<Trans

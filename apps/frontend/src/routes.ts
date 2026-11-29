@@ -115,9 +115,7 @@ export default [
 				page("payments", "(app)/(public)/payments"),
 				...(press ? [page("press", "(app)/(public)/press")] : []),
 				page("privacy", "(app)/(public)/privacy"),
-				page("privacy-20230605", "(app)/(public)/privacy-20230605"),
 				page("terms", "(app)/(public)/terms"),
-				page("terms-20231011", "(app)/(public)/terms-20231011"),
 			]),
 			route("*", "not-found")
 		])

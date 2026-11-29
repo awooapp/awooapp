@@ -33,7 +33,6 @@ export default function PrivacyPage() {
 		>
 			<PolicyDates
 				introduced={new Date("2026-11-28")}
-				otherPolicy="/privacy-20230605"
 			/>
 			<MachineTranslatedLegal />
 			<Trans

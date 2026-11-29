@@ -9,7 +9,7 @@ import { InlineLink } from "./inline-link";
 export const PolicyDates: FC<{
 	introduced: Date;
 	superseded?: Date;
-	otherPolicy: string;
+	otherPolicy?: string;
 }> = ({ introduced, superseded, otherPolicy }) => {
 	const [locale] = useLocale();
 
@@ -60,7 +60,7 @@ export const PolicyDates: FC<{
 		<p className="font-semibold">
 			<Trans
 				components={{
-					otherPolicy: <InlineLink href={otherPolicy} />
+					otherPolicy: <InlineLink href={otherPolicy ?? null} />
 				}}
 				i18nKey={key as any}
 				values={values}
