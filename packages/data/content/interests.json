@@ -423,7 +423,7 @@
 		"synonyms": ["game development", "game developer"]
 	},
 	"gaming": {
-		"category": "games",
+		"category": "general",
 		"internal": {
 			"legacy_id": "PAepdb7ewc4GVEnpWDCbcK"
 		},
@@ -650,7 +650,7 @@
 		"synonyms": ["film"]
 	},
 	"music": {
-		"category": "music",
+		"category": "general",
 		"internal": {
 			"legacy_id": "fEnnW4XeNnNbqReCryY58R"
 		},
