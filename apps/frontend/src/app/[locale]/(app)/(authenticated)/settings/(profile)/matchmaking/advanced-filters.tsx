@@ -2,7 +2,7 @@ import { useSuspenseQueries } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
-import { countriesOptions, gamesOptions, gendersOptions, interestsOptions, kinksOptions, languagesOptions, platformsOptions, sexualitiesOptions } from "~/api/data";
+import { countriesOptions, gamesOptions, gendersOptions, interestsOptions, kinksOptions, languagesOptions, platformsOptions, relationshipsOptions, sexualitiesOptions } from "~/api/data";
 import type { User } from "~/api/user";
 import type {
 	AdvancedFilter,
@@ -66,13 +66,14 @@ export function advancedFilterQueries(locale: string) {
 		platformsOptions({ locale }),
 		kinksOptions({ locale }),
 		countriesOptions({ locale }),
-		languagesOptions({ locale, order: ["name"] })
+		languagesOptions({ locale, order: ["name"] }),
+		relationshipsOptions({ locale })
 	] as const;
 }
 
 // Each entry by name: TypeScript can't infer `prefetchQuery` over a list of differently typed options.
 export function prefetchAdvancedFilters(locale: string) {
-	const [genders, sexualities, interests, games, platforms, kinks, countries, languages] = advancedFilterQueries(locale);
+	const [genders, sexualities, interests, games, platforms, kinks, countries, languages, relationships] = advancedFilterQueries(locale);
 
 	return Promise.all([
 		queryClient.prefetchQuery(genders),
@@ -82,7 +83,8 @@ export function prefetchAdvancedFilters(locale: string) {
 		queryClient.prefetchQuery(platforms),
 		queryClient.prefetchQuery(kinks),
 		queryClient.prefetchQuery(countries),
-		queryClient.prefetchQuery(languages)
+		queryClient.prefetchQuery(languages),
+		queryClient.prefetchQuery(relationships)
 	]);
 }
 
@@ -101,7 +103,8 @@ export function useAdvancedFilterGroups(
 		{ data: platforms },
 		{ data: kinks },
 		{ data: countries },
-		{ data: languages }
+		{ data: languages },
+		{ data: relationships }
 	] = useSuspenseQueries({ queries: advancedFilterQueries(appLocale) });
 
 	return useMemo(() => {
@@ -188,12 +191,7 @@ export function useAdvancedFilterGroups(
 				key: "relationships",
 				label: t("looking_for"),
 				premium: true,
-				options: [
-					{ key: "relationships:serious", label: t("serious_dating") },
-					{ key: "relationships:vr", label: t("casual_dating") },
-					{ key: "relationships:hookups", label: t("hookups") },
-					{ key: "relationships:friends", label: t("new_friends") }
-				]
+				options: entryOptions("relationships", relationships)
 			},
 			{
 				key: "monopoly",
@@ -262,7 +260,7 @@ export function useAdvancedFilterGroups(
 		return groups
 			.filter((group): group is AdvancedFilterGroup => !!group)
 			.filter(({ options }) => options.length > 0);
-	}, [genders, sexualities, interests, games, platforms, kinks, countries, languages, nsfw, locale, t]);
+	}, [genders, sexualities, interests, games, platforms, kinks, countries, languages, relationships, nsfw, locale, t]);
 }
 
 // The keys of the user's own tags, so the "I only want to see..." list can

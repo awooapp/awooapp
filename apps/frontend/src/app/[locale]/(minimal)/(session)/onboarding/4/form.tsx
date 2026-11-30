@@ -3,7 +3,7 @@ import { MoveLeft } from "lucide-react";
 import type { FC } from "react";
 import { useTranslation } from "react-i18next";
 
-import { fursonasOptions, sexualitiesOptions } from "~/api/data";
+import { byId, fursonasOptions, relationshipsOptions, sexualitiesOptions } from "~/api/data";
 import {
 	Profile,
 	ProfileMonopolyList,
@@ -23,9 +23,10 @@ import { nextOnboardingStepUrl, previousOnboardingStepUrl } from "../navigation"
 
 export const Onboarding4Form: FC = () => {
 	const [locale] = useLocale();
-	const [{ data: sexualities }, { data: fursonas }] = useSuspenseQueries({
-		queries: [sexualitiesOptions({ locale }), fursonasOptions({ locale })]
+	const [{ data: sexualities }, { data: fursonas }, { data: relationshipList }] = useSuspenseQueries({
+		queries: [sexualitiesOptions({ locale }), fursonasOptions({ locale }), relationshipsOptions({ locale })]
 	});
+	const relationships = byId(relationshipList);
 
 	const session = useOptionalSession();
 	const { t } = useTranslation();
@@ -76,12 +77,7 @@ export const Onboarding4Form: FC = () => {
 									{...field.props}
 									items={ProfileRelationshipList.map((item) => ({
 										key: item,
-										label: t(({
-											serious: "serious_dating_hint",
-											vr: "casual_dating_hint",
-											hookups: "hookups_hint",
-											friends: "new_friends"
-										} as const)[item])
+										label: relationships[item]?.name ?? item
 									}))}
 								/>
 							</>

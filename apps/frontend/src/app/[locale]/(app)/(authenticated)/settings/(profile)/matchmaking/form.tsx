@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 import { capitalize } from "remeda";
 import { twMerge } from "tailwind-merge";
 
-import { gendersOptions } from "~/api/data";
+import { byId, gendersOptions, relationshipsOptions } from "~/api/data";
 import { Matchmaking } from "~/api/matchmaking";
 import { activeEntitlements } from "~/api/user";
 import {
@@ -62,6 +62,7 @@ export const MatchmakingForm: FC = () => {
 	const { t } = useTranslation();
 	const [locale] = useLocale();
 
+	const relationships = byId(useSuspenseQuery(relationshipsOptions({ locale })).data);
 	const genders = useSuspenseQuery(gendersOptions({ locale })).data.filter(
 		(gender) => gender.simple || gender.default
 	);
@@ -208,12 +209,7 @@ export const MatchmakingForm: FC = () => {
 									{...field.props}
 									items={ProfileRelationshipList.map((item) => ({
 										key: item,
-										label: t(({
-											serious: "serious_dating_hint",
-											vr: "casual_dating_hint",
-											hookups: "hookups_hint",
-											friends: "new_friends"
-										} as const)[item])
+										label: relationships[item]?.name ?? item
 									}))}
 								/>
 							</>
