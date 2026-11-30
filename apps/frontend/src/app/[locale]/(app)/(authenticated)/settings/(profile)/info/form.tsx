@@ -15,7 +15,9 @@ import {
 	InputDateSelect,
 	InputLabel,
 	InputLabelHint,
-	InputSwitch
+	InputSelect,
+	InputSwitch,
+	InputText
 } from "~/components/inputs";
 import {
 	InputCountrySelect,
@@ -65,6 +67,7 @@ export const InfoForm: FC = () => {
 				gender: profile.genders || [],
 				sexuality: profile.sexualities || [],
 				fursona: profile.fursonas || [],
+				customFursona: profile.customFursona ?? "",
 				platform: profile.platforms || [],
 				game: profile.games || []
 			}}
@@ -79,6 +82,7 @@ export const InfoForm: FC = () => {
 						country: country ?? null,
 						timezone: timezone ?? null,
 						languages: values.languages,
+						customFursona: values.customFursona,
 						new: values.new,
 						...fromEntries(
 							FormTypes.map((type) => {
@@ -113,7 +117,7 @@ export const InfoForm: FC = () => {
 				});
 			}}
 		>
-			{({ FormField }) => (
+			{({ FormField, fields }) => (
 				<>
 					<FormField name="bornAt">
 						{(field) => (
@@ -170,16 +174,20 @@ export const InfoForm: FC = () => {
 						{(field) => (
 							<>
 								<InputLabel>{t("main_fursona_species")}</InputLabel>
-								<InputAutocomplete
-									{...field.props}
-									options={fursonas.map(({ id, name }) => ({
-										key: id,
-										label: name
-									}))}
-									limit={3}
+								<InputSelect
+									optional
+									options={fursonas.map(({ id, name }) => ({ id, name }))}
 									placeholder={t("select_your_fursona_species")}
-									value={field.props.value || []}
+									value={field.props.value[0] ?? null}
+									onChange={(value) => field.props.onChange(value ? [value] : [])}
 								/>
+								{fields.fursona.props.value.includes("other") && (
+									<FormField name="customFursona">
+										{(field) => (
+											<InputText {...field.props} maxLength={64} placeholder={t("type_your_species")} />
+										)}
+									</FormField>
+								)}
 							</>
 						)}
 					</FormField>

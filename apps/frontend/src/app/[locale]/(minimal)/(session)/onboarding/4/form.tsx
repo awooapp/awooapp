@@ -12,7 +12,7 @@ import {
 import { ButtonLink } from "~/components/button";
 import { Form } from "~/components/forms";
 import { FormButton } from "~/components/forms/button";
-import { InputAutocomplete, InputLabel } from "~/components/inputs";
+import { InputAutocomplete, InputLabel, InputSelect, InputText } from "~/components/inputs";
 import { InputCheckboxList } from "~/components/inputs/checkbox-list";
 import { InputLanguageAutocomplete } from "~/components/inputs/specialized";
 import { useOptionalSession } from "~/hooks/use-session";
@@ -44,7 +44,8 @@ export const Onboarding4Form: FC = () => {
 				monopoly: profile.monopoly ?? [],
 				languages: user.profile.languages ?? [],
 				sexualityId: user.profile.sexualities || [],
-				fursonaId: user.profile.fursonas || []
+				fursonaId: user.profile.fursonas || [],
+				customFursona: user.profile.customFursona ?? ""
 			}}
 			className="flex flex-col gap-8"
 			requireChange={false}
@@ -67,7 +68,7 @@ export const Onboarding4Form: FC = () => {
 				navigate(nextOnboardingStepUrl("details")!);
 			}}
 		>
-			{({ FormField }) => (
+			{({ FormField, fields }) => (
 				<>
 					<FormField name="relationships">
 						{(field) => (
@@ -109,16 +110,20 @@ export const Onboarding4Form: FC = () => {
 						{(field) => (
 							<>
 								<InputLabel>{t("main_fursona_species")}</InputLabel>
-								<InputAutocomplete
-									{...field.props}
-									options={fursonas.map(({ id, name }) => ({
-										key: id,
-										label: name
-									}))}
-									limit={3}
+								<InputSelect
+									optional
+									options={fursonas.map(({ id, name }) => ({ id, name }))}
 									placeholder={t("select_your_fursona_species")}
-									value={field.props.value || []}
+									value={field.props.value[0] ?? null}
+									onChange={(value) => field.props.onChange(value ? [value] : [])}
 								/>
+								{fields.fursonaId.props.value.includes("other") && (
+									<FormField name="customFursona">
+										{(field) => (
+											<InputText {...field.props} maxLength={64} placeholder={t("type_your_species")} />
+										)}
+									</FormField>
+								)}
 							</>
 						)}
 					</FormField>

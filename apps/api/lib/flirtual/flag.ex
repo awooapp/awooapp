@@ -450,6 +450,10 @@ defmodule Flirtual.Flag do
     end
   end
 
+  def check_profile_custom_fursona(_, nil), do: :ok
+  def check_profile_custom_fursona(%Profile{custom_fursona: value}, value), do: :ok
+  def check_profile_custom_fursona(profile, value), do: check_flags(profile.user_id, value)
+
   def check_profile_country(_, nil), do: :ok
   def check_profile_country(%Profile{country: %{id: id}}, id), do: :ok
   def check_profile_country(profile, id), do: check_country(profile.user_id, id, "profile")
@@ -461,6 +465,7 @@ defmodule Flirtual.Flag do
          :ok <- check_profile_facetime(profile, attrs.facetime),
          :ok <- check_profile_biography(profile, attrs.biography),
          :ok <- check_profile_custom_interests(profile, attrs.custom_interests),
+         :ok <- check_profile_custom_fursona(profile, attrs.custom_fursona),
          :ok <- check_profile_country(profile, attrs.country) do
       :ok
     end

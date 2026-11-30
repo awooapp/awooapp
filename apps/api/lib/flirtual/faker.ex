@@ -196,7 +196,7 @@ defmodule Flirtual.Faker do
                custom_interests: random_n_of(0..3, @custom_interests),
                gender_id: random_gender_ids(genders),
                sexuality_id: random_n_of(0..3, sexualities |> Enum.map(& &1.id)),
-               fursona_id: random_n_of(0..3, fursonas |> Enum.map(& &1.id)),
+               fursona_id: random_n_of(0..1, fursonas |> Enum.map(& &1.id)),
                kink_id: random_n_of(0..8, kinks |> Enum.map(& &1.id)),
                game_id: random_n_of(1..5, games |> Enum.map(& &1.id)),
                platform_id:

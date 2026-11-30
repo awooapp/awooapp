@@ -50,6 +50,7 @@ export type Profile = {
 	genders?: Array<string>;
 	sexualities?: Array<string>;
 	fursonas?: Array<string>;
+	customFursona?: string | null;
 	interests?: Array<string>;
 	games?: Array<string>;
 	platforms?: Array<string>;
@@ -88,6 +89,7 @@ export type UpdateProfileOptions = {
 	Pick<
 		Profile,
 		| "biography"
+		| "customFursona"
 		| "customInterests"
 		| "discord"
 		| "displayName"

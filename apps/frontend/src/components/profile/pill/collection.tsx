@@ -123,7 +123,11 @@ export const PillCollection: FC<{ user: User }> = (props) => {
 				user={user}
 			/>
 			<PillEntryList
-				activeIds={session.user.profile.fursonas}
+				activeIds={session.user.profile.fursonas?.filter(
+					(id) => id !== "other"
+						|| session.user.profile.customFursona?.toLowerCase() === user.profile.customFursona?.toLowerCase()
+				)}
+				getName={(id) => (id === "other" && user.profile.customFursona) || ""}
 				href={editable ? urls.settings.info("fursona") : undefined}
 				ids={user.profile.fursonas}
 				options={fursonasOptions}

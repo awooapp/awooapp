@@ -143,6 +143,7 @@ defmodule Flirtual.User.Profile do
     field(:longitude, :float)
     field(:latitude, :float)
     field(:custom_interests, {:array, :string})
+    field(:custom_fursona, :string)
 
     field(:vrchat, :string)
     field(:vrchat_name, :string)
@@ -235,6 +236,7 @@ defimpl Jason.Encoder, for: Flirtual.User.Profile do
       :genders,
       :sexualities,
       :fursonas,
+      :custom_fursona,
       :interests,
       :games,
       :platforms,

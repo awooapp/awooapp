@@ -89,7 +89,8 @@ defmodule Flirtual.Profiles do
                 :playlist,
                 :languages,
                 :timezone,
-                :custom_interests
+                :custom_interests,
+                :custom_fursona
               ] ++ @tag_id_keys ++ @tag_types
 
     embedded_schema do
@@ -113,6 +114,7 @@ defmodule Flirtual.Profiles do
       field(:timezone, Ecto.Enum, values: Ecto.Enum.values(Profile, :timezone))
 
       field(:custom_interests, {:array, :string})
+      field(:custom_fursona, :string)
 
       @tag_id_keys |> Enum.map(fn key -> field(key, {:array, :string}) end)
       @tag_types |> Enum.map(fn key -> field(key, {:array, :string}, virtual: true) end)
@@ -134,7 +136,8 @@ defmodule Flirtual.Profiles do
         new: profile.new,
         languages: Enum.map(profile.languages, & &1.id),
         timezone: profile.timezone,
-        custom_interests: profile.custom_interests
+        custom_interests: profile.custom_interests,
+        custom_fursona: profile.custom_fursona
       }
     end
 
@@ -251,7 +254,8 @@ defmodule Flirtual.Profiles do
       |> validate_entries(:sexuality_id, Sexuality)
       |> validate_length(:sexuality, max: 3)
       |> validate_entries(:fursona_id, Fursona)
-      |> validate_length(:fursona, max: 3)
+      |> validate_length(:fursona, max: 1)
+      |> validate_length(:custom_fursona, max: 64)
       |> validate_entries(:kink_id, Kink)
       |> validate_length(:kink, min: 0, max: 64)
       |> validate_entries(:game_id, Game)
@@ -361,7 +365,18 @@ defmodule Flirtual.Profiles do
     defp chosen(nil, current), do: current
     defp chosen(tags, _), do: Enum.reject(tags, &is_binary/1)
 
+    # A custom species only goes with "Other".
+    defp custom_fursona(fursonas, value) do
+      value = value && String.trim(value)
+
+      if value not in [nil, ""] and Enum.any?(fursonas, &(&1.id == "other")),
+        do: value,
+        else: nil
+    end
+
     def transform(profile, attrs) do
+      fursonas = chosen(attrs.fursona, profile.fursonas)
+
       profile
       |> change(%{
         display_name: attrs.display_name,
@@ -388,7 +403,8 @@ defmodule Flirtual.Profiles do
             profile.custom_interests,
         genders: chosen(attrs.gender, profile.genders),
         sexualities: chosen(attrs.sexuality, profile.sexualities),
-        fursonas: chosen(attrs.fursona, profile.fursonas),
+        fursonas: fursonas,
+        custom_fursona: custom_fursona(fursonas, attrs.custom_fursona),
         kinks: chosen(attrs.kink, profile.kinks),
         games: chosen(attrs.game, profile.games),
         platforms: chosen(attrs.platform, profile.platforms),
