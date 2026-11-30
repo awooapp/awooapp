@@ -75,7 +75,7 @@ export const InfoForm: FC = () => {
 						bornAt: toLocalDateString(bornAt)
 					}),
 					Profile.update(user.id, {
-						required: ["new"],
+						required: ["new", "country"],
 						country: country ?? null,
 						timezone: timezone ?? null,
 						languages: values.languages,
@@ -186,8 +186,8 @@ export const InfoForm: FC = () => {
 					<FormField name="country">
 						{(field) => (
 							<>
-								<InputLabel>{t("country")}</InputLabel>
-								<InputCountrySelect {...field.props} />
+								<InputLabel {...field.labelProps}>{t("country")}</InputLabel>
+								<InputCountrySelect {...field.props} optional={false} />
 							</>
 						)}
 					</FormField>

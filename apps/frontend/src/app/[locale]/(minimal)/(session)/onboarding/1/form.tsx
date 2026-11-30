@@ -65,6 +65,7 @@ export const Onboarding1Form: FC = () => {
 						required: ["bornAt"]
 					}),
 					Profile.update(user.id, {
+						required: ["country"],
 						country: values.country ?? null,
 						timezone: values.timezone ?? null,
 						genderId: values.gender
@@ -119,8 +120,8 @@ export const Onboarding1Form: FC = () => {
 					<FormField name="country">
 						{(field) => (
 							<>
-								<InputLabel hint={t("optional")}>{t("country")}</InputLabel>
-								<InputCountrySelect {...field.props} prefer={country ?? "us"} />
+								<InputLabel {...field.labelProps}>{t("country")}</InputLabel>
+								<InputCountrySelect {...field.props} optional={false} prefer={country ?? "us"} />
 							</>
 						)}
 					</FormField>

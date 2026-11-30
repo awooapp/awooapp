@@ -50,7 +50,7 @@ export type InputCountrySelectProps = {
 	"Item" | "options"
 >;
 
-export function InputCountrySelect({ prefer = "us", ...props }: InputCountrySelectProps) {
+export function InputCountrySelect({ prefer = "us", optional = true, ...props }: InputCountrySelectProps) {
 	const locale = useDisplayLocale();
 
 	const { t } = useTranslation();
@@ -77,8 +77,8 @@ export function InputCountrySelect({ prefer = "us", ...props }: InputCountrySele
 	return (
 		<InputSelect
 			{...props}
-			optional
 			Item={CountrySelectItem}
+			optional={optional}
 			options={options}
 			placeholder={t("select_a_country")}
 		/>
