@@ -1088,7 +1088,6 @@
 	"password_reset_success": "Sua senha foi redefinida. Agora você já pode entrar com a nova senha.",
 	"forgot_password_sent": "Se você tiver uma conta, enviaremos um email para <strong>{email}</strong> com um link para redefinir sua senha. <br></br><br></br>Se não encontrar, confira as pastas de spam, lixo eletrônico e lixeira. Se ainda assim não aparecer, <contact>fale com a gente</contact>.",
 	"mental_health_chill_and_advice": "Conselhos sobre relacionamentos e outros assuntos, apoio entre pares ou conversas individuais com conselheiros selecionados.",
-	"mental_health_innerworld": "Grupos de apoio mútuo em saúde mental na RV.",
 	"landing_dates_alt": "Encontros no {brand_name}",
 	"landing_title": "Seu app de namoro em RV",
 	"landing_profile_screenshot_alt": "Captura de tela de um perfil do {brand_name}",

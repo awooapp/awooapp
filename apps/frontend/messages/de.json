@@ -1089,7 +1089,6 @@
 	"forgot_password_sent": "Falls du ein Konto hast, schicken wir eine E-Mail mit einem Link zum Zurücksetzen deines Passworts an <strong>{email}</strong>. <br></br><br></br>Falls du sie nicht findest, schau in deinem Spam-, Junk- oder Papierkorb-Ordner nach. Und wenn sie dort auch nicht ist, <contact>kontaktiere uns</contact>.",
 	"password_reset_success": "Dein Passwort wurde zurückgesetzt. Du kannst dich jetzt mit deinem neuen Passwort anmelden.",
 	"mental_health_chill_and_advice": "Rat zu Beziehungen und allem anderen, Peer-Support oder 1:1-Gespräche mit geprüften Ehrenamtlichen.",
-	"mental_health_innerworld": "Selbsthilfegruppen zur psychischen Gesundheit in VR.",
 	"landing_dates_alt": "Dates auf {brand_name}",
 	"landing_title": "Deine VR-Dating-App",
 	"landing_profile_screenshot_alt": "Screenshot eines {brand_name}-Profils",

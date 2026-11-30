@@ -1088,7 +1088,6 @@
 	"forgot_password_sent": "Als je een account hebt, sturen we een e-mail naar <strong>{email}</strong> met een link om je wachtwoord te resetten. <br></br><br></br>Zie je hem niet? Kijk dan in je map met spam of ongewenste mail en in je prullenbak. Nog steeds niets? <contact>Neem contact met ons op</contact>.",
 	"password_reset_success": "Je wachtwoord is gereset. Je kunt nu inloggen met je nieuwe wachtwoord.",
 	"mental_health_chill_and_advice": "Advies over relaties en andere zaken, steun van lotgenoten of één-op-één met gescreende adviseurs.",
-	"mental_health_innerworld": "Steungroepen van lotgenoten voor mentale gezondheid in VR.",
 	"landing_dates_alt": "{brand_name}-dates",
 	"landing_title": "Jouw VR-datingapp",
 	"landing_profile_screenshot_alt": "Screenshot van een {brand_name}-profiel",

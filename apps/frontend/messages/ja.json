@@ -1088,7 +1088,6 @@
 	"password_reset_success": "パスワードをリセットしました。新しいパスワードでログインできます。",
 	"forgot_password_sent": "アカウントが存在する場合、<strong>{email}</strong>宛てにパスワードをリセットするためのリンクをお送りします。<br></br><br></br>メールが届かない場合は、迷惑メールフォルダやゴミ箱をご確認ください。それでも見つからない場合は、<contact>お問い合わせ</contact>ください。",
 	"mental_health_chill_and_advice": "恋愛相談やさまざまな悩み相談、ピアサポート、審査を受けたアドバイザーとの1対1の相談。",
-	"mental_health_innerworld": "VRで行うメンタルヘルスのピアサポートグループ。",
 	"landing_dates_alt": "{brand_name}でのデート",
 	"landing_title": "VRで出会うマッチングアプリ",
 	"landing_avatar_heading": "好きなアバターで、自分らしく",

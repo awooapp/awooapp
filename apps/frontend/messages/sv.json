@@ -1088,7 +1088,6 @@
 	"forgot_password_sent": "Om du har ett konto skickar vi ett mejl till <strong>{email}</strong> med en länk för att återställa ditt lösenord. <br></br><br></br>Hittar du det inte, titta i skräpposten eller papperskorgen. Syns det fortfarande inte kan du <contact>kontakta oss</contact>.",
 	"password_reset_success": "Ditt lösenord har återställts. Nu kan du logga in med ditt nya lösenord.",
 	"mental_health_chill_and_advice": "Råd om relationer och livet i stort, kamratstöd eller samtal på tu man hand med granskade rådgivare.",
-	"mental_health_innerworld": "Grupper med kamratstöd för psykisk hälsa i VR.",
 	"landing_dates_alt": "Dejter på {brand_name}",
 	"landing_profile_screenshot_alt": "Skärmbild av en profil på {brand_name}",
 	"landing_avatar_heading": "Din avatar, ditt val",

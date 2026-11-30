@@ -1088,7 +1088,6 @@
 	"forgot_password_sent": "Если у вас есть аккаунт, мы отправим на <strong>{email}</strong> письмо со ссылкой для сброса пароля. <br></br><br></br>Если письма нет, проверьте папки «Спам» и «Корзина». Если его всё равно нет, <contact>напишите нам</contact>.",
 	"password_reset_success": "Пароль сброшен. Теперь можно войти с новым паролем.",
 	"mental_health_chill_and_advice": "Советы об отношениях и жизни, взаимная поддержка или личные беседы с проверенными консультантами.",
-	"mental_health_innerworld": "Группы взаимной психологической поддержки в VR.",
 	"landing_dates_alt": "Свидания с {brand_name}",
 	"landing_title": "Ваше приложение для VR-свиданий",
 	"landing_profile_screenshot_alt": "Скриншот профиля {brand_name}",

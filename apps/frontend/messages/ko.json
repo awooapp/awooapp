@@ -1086,7 +1086,6 @@
 	"forgot_password_sent": "계정이 있다면 <strong>{email}</strong> 주소로 비밀번호 재설정 링크가 담긴 이메일을 보내 드릴게요. <br></br><br></br>이메일이 보이지 않으면 스팸함이나 휴지통을 확인해 보시고, 그래도 없으면 <contact>문의해 주세요</contact>.",
 	"password_reset_success": "비밀번호가 재설정되었어요. 이제 새 비밀번호로 로그인할 수 있어요.",
 	"mental_health_chill_and_advice": "연애 상담과 일반 고민 상담, 또래 지원, 검증된 상담자와의 1:1 상담.",
-	"mental_health_innerworld": "VR에서 진행되는 정신 건강 또래 지원 모임.",
 	"landing_dates_alt": "{brand_name} 데이트",
 	"landing_title": "VR 데이팅 앱",
 	"landing_profile_screenshot_alt": "{brand_name} 프로필 스크린샷",

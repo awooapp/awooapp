@@ -1087,7 +1087,6 @@
 	"forgot_password_description": "Escribe tu correo electrónico y te enviaremos un enlace para restablecer tu contraseña.",
 	"forgot_password_sent": "Si tienes una cuenta, te enviaremos un correo a <strong>{email}</strong> con un enlace para restablecer tu contraseña. <br></br><br></br>Si no lo ves, revisa las carpetas de spam, correo no deseado y papelera. Si aun así no aparece, <contact>contáctanos</contact>.",
 	"password_reset_success": "Tu contraseña se ha restablecido. Ya puedes iniciar sesión con tu nueva contraseña.",
-	"mental_health_innerworld": "Grupos de apoyo entre iguales para la salud mental en VR.",
 	"mental_health_chill_and_advice": "Consejos sobre relaciones y de todo tipo, apoyo entre iguales o sesiones individuales con asesores verificados.",
 	"landing_title": "Tu app de citas en VR",
 	"landing_dates_alt": "Citas en {brand_name}",

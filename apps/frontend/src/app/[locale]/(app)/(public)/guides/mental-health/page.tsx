@@ -99,15 +99,6 @@ export default function MentalHealthPage() {
 						{t("mental_health_chill_and_advice")}
 					</p>
 				</div>
-				<div className="flex flex-col gap-4">
-					<h1 className="text-2xl font-semibold">VR/PC/iOS</h1>
-					<p className="select-children">
-						<InlineLink href="https://www.inner.world/">Innerworld</InlineLink>
-						:
-						{" "}
-						{t("mental_health_innerworld")}
-					</p>
-				</div>
 			</div>
 		</ModelCard>
 	);

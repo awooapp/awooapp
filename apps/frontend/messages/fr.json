@@ -1088,7 +1088,6 @@
 	"forgot_password_sent": "Si tu as un compte, on enverra à <strong>{email}</strong> un e-mail contenant un lien pour réinitialiser ton mot de passe. <br></br><br></br>Si tu ne le vois pas, regarde dans tes dossiers spam, courrier indésirable ou corbeille. Et s’il n’y est toujours pas, <contact>contacte-nous</contact>.",
 	"password_reset_success": "Ton mot de passe a été réinitialisé. Tu peux maintenant te connecter avec ton nouveau mot de passe.",
 	"mental_health_chill_and_advice": "Conseils sur les relations et la vie en général, soutien entre pairs ou échanges individuels avec des bénévoles sélectionnés avec soin.",
-	"mental_health_innerworld": "Groupes de soutien entre pairs en santé mentale, en VR.",
 	"landing_title": "Ton appli de rencontres en VR",
 	"landing_dates_alt": "Rendez-vous sur {brand_name}",
 	"landing_profile_screenshot_alt": "Capture d’écran d’un profil {brand_name}",

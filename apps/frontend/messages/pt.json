@@ -1088,7 +1088,6 @@
 	"forgot_password_sent": "Se tiveres uma conta, vamos enviar um email para <strong>{email}</strong> com um link para repores a palavra-passe. <br></br><br></br>Se não o vires, verifica as pastas de spam, lixo eletrónico e reciclagem e, se mesmo assim não o encontrares, <contact>contacta-nos</contact>.",
 	"password_reset_success": "A tua palavra-passe foi reposta. Já podes iniciar sessão com a nova palavra-passe.",
 	"mental_health_chill_and_advice": "Conselhos sobre relações e não só, apoio entre pares ou conversas individuais com conselheiros verificados.",
-	"mental_health_innerworld": "Grupos de apoio entre pares para a saúde mental em VR.",
 	"landing_dates_alt": "Encontros no {brand_name}",
 	"landing_title": "A tua app de encontros em VR",
 	"landing_profile_screenshot_alt": "Captura de ecrã de um perfil do {brand_name}",
