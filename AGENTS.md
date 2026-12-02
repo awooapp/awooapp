@@ -81,6 +81,22 @@ TalkJS-free helpers.
   an iOS notification is posted natively with the session cookies `WatchSession` caches in the Keychain,
   since the web view's cookie store doesn't answer in the background.
 
+## Support
+
+The support widget (`components/support`, opened with `useSupport({ title, knowledgeBase, group })`)
+talks to Freshdesk only through the API, which needs `FRESHDESK_DOMAIN` and `FRESHDESK_API_KEY`;
+without them `/v1/config`'s `support` is false and every support link hides.
+
+- **Knowledge base**: `Flirtual.Support.Articles` holds every published article in a folder visible
+  to all users in ETS, reloaded daily, and answers `GET /v1/support/articles?q=` from it.
+  Article links to the app navigate in place, and links to the portal's ticket form or another
+  article stay in the widget. Until articles load, or with none published, `/v1/config`'s
+  `knowledge_base` is false; it and `VITE_BRAND_KNOWLEDGE_BASE=0` both open every widget on the
+  contact form.
+- **Tickets**: `POST /v1/support/tickets` (multipart, up to 5 attachments) files one directly, with
+  a Turnstile check for visitors who aren't signed in. `group` names a configured group
+  (`moderation`: `FRESHDESK_MODERATION_GROUP_ID`).
+
 ## Data flow
 
 Frontend → `/v1/*` (wretch) → Phoenix router (`lib/flirtual_web/router.ex`, auth pipelines) →
@@ -241,7 +257,7 @@ vars, read separately by each app:
 - **Flags**: `VITE_FEATURE_*` → `src/features.ts`; `FEATURE_*` → `Flirtual.Features`. Homie Mode,
   personality, VR tags (platform + game), VRChat, playlists, timezones, custom interests, advanced filters, the list of connection providers (empty, with playlists off, removes the
   connections page), and (frontend
-  only) the events, news and press pages, the APK download link, the landing page, without
+  only) the events, news and press pages, the Ideas link (also needs a Discord invite), the APK download link, the landing page, without
   which `/` is a welcome screen with sign-up and login, the Share button on your own profile,
   custom emoji in chat, and the list of fun features
   (`VITE_FEATURE_FUN`: snowfall, assistant, ranked; empty removes the fun settings page). Login methods are API-only

@@ -666,17 +666,13 @@ defmodule Flirtual.Discord do
         reason: %WarnReason{} = reason,
         message: message,
         shadowbanned: shadowbanned,
-        disabled: disabled,
         at: warned_at
       ) do
     webhook(:moderation_actions, %{
       embeds: [
         %{
           author: webhook_author(user),
-          title:
-            "User warned" <>
-              if(shadowbanned, do: " + shadowbanned", else: "") <>
-              if(disabled, do: " + disabled", else: ""),
+          title: "User warned" <> if(shadowbanned, do: " + shadowbanned", else: ""),
           description: truncate(message, @embed_description_limit),
           fields: [
             %{
@@ -852,7 +848,7 @@ defmodule Flirtual.Discord do
                   with(%ReportReason{name: name} <- ReportReason.get(report.reason_id), do: name),
                 inline: true
               },
-              if(not is_nil(report.target.shadowbanned_at),
+              if(not is_nil(report.target.auto_shadowbanned_at),
                 do: %{
                   name: "Shadowbanned ⚠️",
                   value:

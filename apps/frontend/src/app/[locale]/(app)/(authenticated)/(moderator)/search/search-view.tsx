@@ -168,7 +168,7 @@ const ColumnStatus: FC<{ userId: string }> = ({ userId }) => {
 									? "text-orange-500"
 									: user?.paymentsBannedAt
 										? "text-violet-500"
-										: user?.shadowbannedAt
+										: user?.warnShadowbannedAt || user?.autoShadowbannedAt
 											? "text-yellow-500"
 											: "opacity-50"
 						)}
@@ -196,16 +196,23 @@ const ColumnStatus: FC<{ userId: string }> = ({ userId }) => {
 											<DateTimeRelative value={user?.paymentsBannedAt} />
 										</>
 									)
-								: user?.shadowbannedAt
+								: user?.warnShadowbannedAt
 									? (
 											<>
-												<span>Shadowbanned</span>
-												<DateTimeRelative value={user?.shadowbannedAt} />
+												<span>Shadowbanned until acknowledged</span>
+												<DateTimeRelative value={user.warnShadowbannedAt} />
 											</>
 										)
-									: (
-											<>No bans</>
-										)}
+									: user?.autoShadowbannedAt
+										? (
+												<>
+													<span>Shadowbanned</span>
+													<DateTimeRelative value={user.autoShadowbannedAt} />
+												</>
+											)
+										: (
+												<>No bans</>
+											)}
 				</TooltipContent>
 			</Tooltip>
 			<ProfileDropdown userId={userId} />
