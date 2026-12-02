@@ -15,6 +15,7 @@ import { FormButton } from "~/components/forms/button";
 import { InputAutocomplete, InputLabel, InputSelect, InputText } from "~/components/inputs";
 import { InputCheckboxList } from "~/components/inputs/checkbox-list";
 import { InputLanguageAutocomplete } from "~/components/inputs/specialized";
+import { useBrowserLanguages } from "~/hooks/use-browser-languages";
 import { useOptionalSession } from "~/hooks/use-session";
 import { useLocale, useNavigate } from "~/i18n";
 import { mutate, sessionKey } from "~/query";
@@ -27,6 +28,7 @@ export const Onboarding4Form: FC = () => {
 		queries: [sexualitiesOptions({ locale }), fursonasOptions({ locale }), relationshipsOptions({ locale })]
 	});
 	const relationships = byId(relationshipList);
+	const browserLanguages = useBrowserLanguages();
 
 	const session = useOptionalSession();
 	const { t } = useTranslation();
@@ -42,7 +44,7 @@ export const Onboarding4Form: FC = () => {
 			fields={{
 				relationships: profile.relationships ?? [],
 				monopoly: profile.monopoly ?? [],
-				languages: user.profile.languages ?? [],
+				languages: user.profile.languages?.length ? user.profile.languages : browserLanguages,
 				sexualityId: user.profile.sexualities || [],
 				fursonaId: user.profile.fursonas || [],
 				customFursona: user.profile.customFursona ?? ""
