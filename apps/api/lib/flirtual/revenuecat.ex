@@ -208,11 +208,17 @@ defmodule Flirtual.RevenueCat do
     end
   end
 
+  def configured?, do: not is_nil(config(:api_key))
+
   def subscriber(nil), do: {:ok, nil}
+
+  def subscriber(revenuecat_id) when is_binary(revenuecat_id) do
+    if configured?(), do: fetch_subscriber(revenuecat_id), else: {:ok, nil}
+  end
 
   # Fetching a subscriber upserts it: an id RevenueCat has never seen returns 201
   # with no entitlements.
-  def subscriber(revenuecat_id) when is_binary(revenuecat_id) do
+  defp fetch_subscriber(revenuecat_id) do
     case fetch(:get, "subscribers/#{URI.encode_www_form(revenuecat_id)}") do
       {:ok, %Req.Response{status: status, body: body}} when status in 200..299 ->
         case Jason.decode(body) do
@@ -501,6 +507,10 @@ defmodule Flirtual.RevenueCat do
   def delete_customer(%User{
         revenuecat_id: revenuecat_id
       }) do
+    if configured?(), do: delete_subscriber(revenuecat_id), else: :ok
+  end
+
+  defp delete_subscriber(revenuecat_id) do
     case fetch(:delete, "subscribers/#{revenuecat_id}") do
       {:ok, %Req.Response{status: status}} when status in [200, 404] ->
         :ok
