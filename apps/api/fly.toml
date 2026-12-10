@@ -6,7 +6,7 @@
 app = "flirtual"
 primary_region = "iad"
 kill_signal = "SIGTERM"
-kill_timeout = 5
+kill_timeout = 30
 
 [experimental]
   auto_rollback = true
@@ -45,3 +45,14 @@ kill_timeout = 5
     protocol = "http"
     [services.http_checks.headers]
       X-Forwarded-Proto = "https"
+
+[checks.tunnel]
+  type = "http"
+  port = 4000
+  method = "get"
+  path = "/v1/health?check=tunnel"
+  interval = "15s"
+  timeout = "2s"
+  grace_period = "10s"
+  [checks.tunnel.headers]
+    X-Forwarded-Proto = "https"

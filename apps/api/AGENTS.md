@@ -35,6 +35,7 @@ mix gettext.extract --merge    # extract translatable strings
 - **Utilities**: check `lib/flirtual/utilities.ex` (domain) and `lib/flirtual_web/utilities.ex` (web/HTTP) before adding one; put reusable helpers there.
 - **Authorization**: Bodyguard policies (e.g. `Flirtual.User.Profile.Policy`); always check them. Rate-limit spam/security-risk endpoints with `ExRated` (by IP or user id).
 - **Changesets**: Ecto changesets validate and transform.
+- **IDs**: encode, decode and type ID fields with `Flirtual.LegacyShortUUID` (shortuuid 2.x's encoding), never `ShortUUID` or `Ecto.ShortUUID`, which decode existing IDs to different UUIDs.
 - **Jobs**: Oban workers in `lib/flirtual/oban_workers/`, configured in `config/runtime.exs`.
 - **Sessions**: `FlirtualWeb.Session`. **Errors**: `FlirtualWeb.ErrorHelpers`.
 - **Native clients**: the watchOS app (`apps/frontend/ios/App/Watch/API.swift`) should be updated with any relevant breaking API changes. Unlike the web frontend, watchOS doesn't get API changes until an App Store update.
@@ -128,7 +129,7 @@ Key tables:
 
 Fly app `flirtual` at `https://api.flirtu.al` (not `.com`); routes under `/v1` (`lib/flirtual_web/router.ex`).
 
-Health: `GET /v1/health?check=<type>` where `<type>` is `api`, `database`, `matchmaking`, or `notifications` (default `api`); returns `200 {"status":"ok"}` or `503 {"status":"error"}`. A down dependency is 503, not 500: `database`/`notifications` hit `Repo` and rescue `DBConnection.ConnectionError`; `matchmaking` calls `Search.healthy?/0` against Manticore (boolean, not raise). No way to force 503 in prod without a real outage; reproduce locally by stopping the dependency (e.g. `?check=database` with Postgres down).
+Health: `GET /v1/health?check=<type>` where `<type>` is `api`, `database`, `matchmaking`, `notifications`, or `tunnel` (default `api`); returns `200 {"status":"ok"}` or `503 {"status":"error"}`. A down dependency is 503, not 500: `database`/`notifications` hit `Repo` and rescue `DBConnection.ConnectionError`; `matchmaking` calls `Search.healthy?/0` against Manticore (boolean, not raise); `tunnel` asks cloudflared's `/ready` and is always ok without `TUNNEL_TOKEN`. `fly.toml` runs it as a top-level check, which deploys wait for but which doesn't affect routing. No way to force 503 in prod without a real outage; reproduce locally by stopping the dependency (e.g. `?check=database` with Postgres down).
 
 ### Database (`flirtual-db`)
 

@@ -17,6 +17,7 @@ defmodule Flirtual.User do
     Discord,
     Flag,
     Hash,
+    LegacyShortUUID,
     # Languages,
     ModerationEvent,
     ObanWorkers,
@@ -73,6 +74,7 @@ defmodule Flirtual.User do
     field(:email, :string)
     field(:previous_email, :string)
     field(:phone_number, :string)
+    field(:previous_phone_number, :string)
     field(:username, :string)
     field(:slug, :string)
     field(:password_hash, :string, redact: true)
@@ -81,7 +83,7 @@ defmodule Flirtual.User do
     field(:has_password, :boolean, virtual: true)
     field(:talkjs_signature, :string, redact: true)
     field(:listmonk_id, :integer)
-    field(:unsubscribe_token, Ecto.ShortUUID)
+    field(:unsubscribe_token, LegacyShortUUID)
     field(:apns_tokens, {:array, :string})
     field(:fcm_tokens, {:array, :string})
     field(:platforms, {:array, :string})
@@ -89,7 +91,7 @@ defmodule Flirtual.User do
     field(:rating_prompts, :integer)
     field(:stripe_id, :string)
     field(:chargebee_id, :string)
-    field(:revenuecat_id, Ecto.ShortUUID)
+    field(:revenuecat_id, LegacyShortUUID)
     field(:status, Ecto.Enum, values: @status_atoms, default: :registered)
     field(:moderator_message, :string)
     field(:moderator_note, :string)
@@ -122,6 +124,8 @@ defmodule Flirtual.User do
     field(:indef_shadowbanned_at, :utc_datetime)
     field(:warn_shadowbanned_at, :utc_datetime)
     field(:payments_banned_at, :utc_datetime)
+    field(:retained_until, :utc_datetime)
+    field(:deleted_at, :utc_datetime)
     field(:active_at, :utc_datetime)
 
     has_many(:connections, Flirtual.Connection)
@@ -241,7 +245,8 @@ defmodule Flirtual.User do
       is_nil(user.auto_shadowbanned_at) and
       is_nil(user.indef_shadowbanned_at) and
       is_nil(user.warn_shadowbanned_at) and
-      is_nil(user.deactivated_at)
+      is_nil(user.deactivated_at) and
+      is_nil(user.deleted_at)
   end
 
   def preview(%User{} = user) do
@@ -508,8 +513,8 @@ defmodule Flirtual.User do
 
   defp field_condition(key, term, pattern) when is_atom(key) do
     case User.__schema__(:type, key) do
-      Ecto.ShortUUID ->
-        case Ecto.ShortUUID.cast(term) do
+      LegacyShortUUID ->
+        case LegacyShortUUID.cast(term) do
           {:ok, value} -> dynamic([user: user], field(user, ^key) == ^value)
           _ -> nil
         end
@@ -746,6 +751,7 @@ defmodule Flirtual.User do
     {:profile, :facetime},
     :email,
     :previous_email,
+    :previous_phone_number,
     :stripe_id,
     :chargebee_id,
     :revenuecat_id,
@@ -1068,6 +1074,44 @@ defmodule Flirtual.User do
            {:ok, _} <-
              ModerationEvent.create(:payments_unbanned, %{user: user, moderator: moderator}),
            {_, _} <- ModerationEvent.revoke(user.id, [:payments_banned], moderator) do
+        user
+      else
+        {:error, reason} -> Repo.rollback(reason)
+        reason -> Repo.rollback(reason)
+      end
+    end)
+  end
+
+  def retained?(%User{retained_until: %DateTime{} = until}),
+    do: DateTime.after?(until, DateTime.utc_now())
+
+  def retained?(%User{}), do: false
+
+  def retain(%User{} = user, %DateTime{} = until, %User{} = moderator) do
+    Repo.transaction(fn ->
+      with {:ok, user} <-
+             user
+             |> change(%{retained_until: DateTime.truncate(until, :second)})
+             |> Repo.update(),
+           {_, _} <- ModerationEvent.revoke(user.id, [:account_retained], moderator),
+           {:ok, _} <-
+             ModerationEvent.create(:account_retained, %{
+               user: user,
+               moderator: moderator,
+               details: %{until: DateTime.to_iso8601(until)}
+             }) do
+        user
+      else
+        {:error, reason} -> Repo.rollback(reason)
+        reason -> Repo.rollback(reason)
+      end
+    end)
+  end
+
+  def release_retention(%User{} = user, %User{} = moderator) do
+    Repo.transaction(fn ->
+      with {:ok, user} <- user |> change(%{retained_until: nil}) |> Repo.update(),
+           {_, _} <- ModerationEvent.revoke(user.id, [:account_retained], moderator) do
         user
       else
         {:error, reason} -> Repo.rollback(reason)
@@ -1553,6 +1597,7 @@ defimpl Jason.Encoder, for: Flirtual.User do
       :email,
       :previous_email,
       :phone_number,
+      :previous_phone_number,
       :phone_confirmed_at,
       :slug,
       :age,
@@ -1583,6 +1628,8 @@ defimpl Jason.Encoder, for: Flirtual.User do
       :indef_shadowbanned_at,
       :warn_shadowbanned_at,
       :payments_banned_at,
+      :retained_until,
+      :deleted_at,
       :email_confirmed_at,
       :deactivated_at,
       :active_at,
